@@ -4,8 +4,6 @@
 /// <reference path="../fetch.ts" />
 /// <reference path="../graph_descriptor/graph_descriptor_webassembly.ts" />
 
-declare let WebAssembly;
-
 namespace WebDNN {
     export class DescriptorRunnerWebassembly extends DescriptorRunner<GraphDescriptorWebassembly> {
         readonly backendName = 'webassembly';

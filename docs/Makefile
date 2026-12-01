@@ -18,4 +18,4 @@ help:
 # "make mode" option.  $(O) is meant as a shortcut for $(SPHINXOPTS).
 %: Makefile
 	@$(SPHINXBUILD) -M $@ "$(SOURCEDIR)" "$(BUILDDIR)" $(SPHINXOPTS) $(O)
-	$(shell npm bin)/typedoc ../src/descriptor_runner --out build/html/api_reference/descriptor_runner --mode file --target es2017 -lib "lib.es2017.d.ts,lib.dom.d.ts" --excludePrivate --readme source/api_reference/descriptor_runner/index.md
+	../node_modules/.bin/typedoc typedoc-entry.ts --tsconfig tsconfig.typedoc.json --out build/html/api_reference/descriptor_runner --excludePrivate --readme source/api_reference/descriptor_runner/index.md

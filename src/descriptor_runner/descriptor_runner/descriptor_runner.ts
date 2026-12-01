@@ -40,7 +40,7 @@ namespace WebDNN {
         /**
          * Initialize this runner
          */
-        abstract async init(): Promise<void>;
+        abstract init(): Promise<void>;
 
         /**
          * Fetch descriptor from specified directory.
@@ -55,12 +55,12 @@ namespace WebDNN {
          *
          * @param progressCallback callback which is called to notice the loading is progressing.
          */
-        abstract async load(directory: string, progressCallback?: (loaded: number, total: number) => any): Promise<void>;
+        abstract load(directory: string, progressCallback?: (loaded: number, total: number) => any): Promise<void>;
 
         /**
          * Set actual value into placeholders. If no placeholder is exist in graph descriptor, it's no need to call this function.
          */
-        abstract async setPlaceholderValue(values: { [key: string]: number }): Promise<void>;
+        abstract setPlaceholderValue(values: { [key: string]: number }): Promise<void>;
 
         /**
          * Get input ArrayBufferView object
@@ -75,7 +75,7 @@ namespace WebDNN {
         /**
          * Run descriptor. You must call [[getInputViews]] and [[getOutputViews]] before calling this function.
          */
-        abstract async run(): Promise<void>;
+        abstract run(): Promise<void>;
 
         /**
          * Get if model is running.

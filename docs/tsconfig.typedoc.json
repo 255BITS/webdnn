@@ -1,0 +1,5 @@
+{
+    "extends": "../src/descriptor_runner/tsconfig.json",
+    "compilerOptions": { "module": "commonjs", "outFile": null, "noEmit": true },
+    "files": ["typedoc-entry.ts"]
+}

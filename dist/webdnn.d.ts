@@ -39,7 +39,7 @@ declare namespace WebDNN {
         constructor(values?: {
             [key: string]: number | null;
         });
-        readonly isResolved: boolean;
+        get isResolved(): boolean;
         update(values: {
             [key: string]: number | null;
         }): void;
@@ -86,9 +86,9 @@ declare namespace WebDNN {
         abstract toActual(): T;
         constructor(allocation: Allocation, placeholderContext?: PlaceholderContext, ignoreOffsetOnActual?: boolean);
         setArrayBuffer(arrayBuffer: any): void;
-        readonly isDynamic: boolean;
-        readonly offset: any;
-        readonly length: any;
+        get isDynamic(): boolean;
+        get offset(): any;
+        get length(): any;
         /**
          * Sets a value or an array of values.
          * @param array A typed or untyped array of values to set.
@@ -177,7 +177,7 @@ declare namespace WebDNN {
          * Get if model is running.
          * While running, calling run() again or modifying input is invalid.
          */
-        readonly running: boolean;
+        get running(): boolean;
     }
 }
 declare namespace WebDNN {
@@ -257,45 +257,45 @@ declare namespace WebDNN {
         sync(): Promise<void>;
     }
 }
-interface WebGPURenderingContext {
+declare interface WebGPURenderingContext {
     createCommandQueue(): WebGPUCommandQueue;
     createBuffer(data: ArrayBufferView): WebGPUBuffer;
     createLibrary(sourceCode: string): WebGPULibrary;
     createComputePipelineState(function_: WebGPUFunction): WebGPUComputePipelineState;
 }
-interface WebGPUFunction {
+declare interface WebGPUFunction {
 }
-interface WebGPULibrary {
+declare interface WebGPULibrary {
     functionNames: string[];
     functionWithName(name: string): WebGPUFunction;
 }
-interface WebGPUBuffer {
+declare interface WebGPUBuffer {
     contents: any;
 }
-interface WebGPUSize {
+declare interface WebGPUSize {
     width: number;
     height: number;
     depth: number;
 }
-interface WebGPUCommandQueue {
+declare interface WebGPUCommandQueue {
     createCommandBuffer(): WebGPUCommandBuffer;
 }
-interface WebGPUCommandBuffer {
+declare interface WebGPUCommandBuffer {
     createComputeCommandEncoder(): WebGPUComputeCommandEncoder;
     commit(): void;
     completed: Promise<void>;
 }
-interface WebGPUCommandEncoder {
+declare interface WebGPUCommandEncoder {
     endEncoding(): void;
 }
-interface WebGPUComputeCommandEncoder extends WebGPUCommandEncoder {
+declare interface WebGPUComputeCommandEncoder extends WebGPUCommandEncoder {
     setComputePipelineState(state: WebGPUComputePipelineState): void;
     setBuffer(buffer: WebGPUBuffer, offset: number, index: number): void;
     dispatch(threadgroupsPerGrid: WebGPUSize, threadsPerThreadgroup: WebGPUSize): void;
 }
-interface WebGPUComputePipelineState {
+declare interface WebGPUComputePipelineState {
 }
-interface HTMLCanvasElement {
+declare interface HTMLCanvasElement {
     getContext(contextId: "webgpu"): WebGPURenderingContext | null;
 }
 declare namespace WebDNN {
@@ -406,7 +406,7 @@ declare namespace WebDNN {
 declare const IS_IOS: boolean;
 declare namespace WebDNN {
     class DescriptorRunnerWebGPU extends DescriptorRunner<GraphDescriptorWebGPU> {
-        readonly backendName: string;
+        readonly backendName = "webgpu";
         private webgpuHandler;
         private shaderLanguage;
         private staticBuffer;
@@ -417,13 +417,13 @@ declare namespace WebDNN {
         private executionInfos;
         constructor(option?: any);
         init(): Promise<void>;
-        private initializeBasicKernels();
+        private initializeBasicKernels;
         load(directory: string, progressCallback?: (loaded: number, total: number) => any): Promise<void>;
-        private initializeStaticBuffer(weightRawArray);
-        private initializeMetaBuffers();
-        private initializeDynamicBuffer();
-        private setDescriptor(descriptor);
-        private compile();
+        private initializeStaticBuffer;
+        private initializeMetaBuffers;
+        private initializeDynamicBuffer;
+        private setDescriptor;
+        private compile;
         setPlaceholderValue(values: {
             [key: string]: number;
         }): Promise<void>;
@@ -440,10 +440,9 @@ declare namespace WebDNN {
         }[][];
     }
 }
-declare let WebAssembly: any;
 declare namespace WebDNN {
     class DescriptorRunnerWebassembly extends DescriptorRunner<GraphDescriptorWebassembly> {
-        readonly backendName: string;
+        readonly backendName = "webassembly";
         private inputViews;
         private outputViews;
         private worker;
@@ -456,9 +455,9 @@ declare namespace WebDNN {
         setPlaceholderValue(values: {
             [key: string]: number;
         }): Promise<void>;
-        private setPlaceholderValueWorker(dynamicBufferSize, metaBufferFillArray);
-        private compile();
-        private loadWeights(weightsData);
+        private setPlaceholderValueWorker;
+        private compile;
+        private loadWeights;
         getInputViews(): SymbolicFloat32Array[];
         getOutputViews(): SymbolicFloat32Array[];
         run(): Promise<void>;
@@ -478,10 +477,10 @@ declare namespace WebDNN {
         call_option: any;
     }
 }
-declare function wait(duration?: number): Promise<{}>;
+declare function wait(duration?: number): Promise<unknown>;
 declare namespace WebDNN {
     class DescriptorRunnerFallback extends DescriptorRunner<GraphDescriptorFallback> {
-        readonly backendName: string;
+        readonly backendName = "fallback";
         private kernelObj;
         private variableMap;
         private inputViews;
@@ -491,10 +490,10 @@ declare namespace WebDNN {
         constructor(option?: any);
         init(): Promise<void>;
         load(directory: string, progressCallback?: (loaded: number, total: number) => any): Promise<void>;
-        private setDescriptor(descriptor);
-        private compile();
-        private initializeStaticBuffer(weightRawArray);
-        private initializeDynamicBuffer();
+        private setDescriptor;
+        private compile;
+        private initializeStaticBuffer;
+        private initializeDynamicBuffer;
         setPlaceholderValue(values: {
             [key: string]: number;
         }): Promise<void>;
@@ -505,9 +504,9 @@ declare namespace WebDNN {
 }
 declare namespace WebDNN {
     const backends: {
-        'webgpu': typeof DescriptorRunnerWebGPU;
-        'webassembly': typeof DescriptorRunnerWebassembly;
-        'fallback': typeof DescriptorRunnerFallback;
+        webgpu: typeof DescriptorRunnerWebGPU;
+        webassembly: typeof DescriptorRunnerWebassembly;
+        fallback: typeof DescriptorRunnerFallback;
     };
     let DEBUG: boolean;
     /**

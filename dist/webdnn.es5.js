@@ -1,18 +1,24 @@
 var __extends = (this && this.__extends) || (function () {
-    var extendStatics = Object.setPrototypeOf ||
-        ({ __proto__: [] } instanceof Array && function (d, b) { d.__proto__ = b; }) ||
-        function (d, b) { for (var p in b) if (b.hasOwnProperty(p)) d[p] = b[p]; };
+    var extendStatics = function (d, b) {
+        extendStatics = Object.setPrototypeOf ||
+            ({ __proto__: [] } instanceof Array && function (d, b) { d.__proto__ = b; }) ||
+            function (d, b) { for (var p in b) if (Object.prototype.hasOwnProperty.call(b, p)) d[p] = b[p]; };
+        return extendStatics(d, b);
+    };
     return function (d, b) {
+        if (typeof b !== "function" && b !== null)
+            throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
         extendStatics(d, b);
         function __() { this.constructor = d; }
         d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
     };
 })();
 var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
+    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
     return new (P || (P = Promise))(function (resolve, reject) {
         function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
         function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
-        function step(result) { result.done ? resolve(result.value) : new P(function (resolve) { resolve(result.value); }).then(fulfilled, rejected); }
+        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
         step((generator = generator.apply(thisArg, _arguments || [])).next());
     });
 };
@@ -23,8 +29,8 @@ var __generator = (this && this.__generator) || function (thisArg, body) {
     function step(op) {
         if (f) throw new TypeError("Generator is already executing.");
         while (_) try {
-            if (f = 1, y && (t = y[op[0] & 2 ? "return" : op[0] ? "throw" : "next"]) && !(t = t.call(y, op[1])).done) return t;
-            if (y = 0, t) op = [0, t.value];
+            if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
+            if (y = 0, t) op = [op[0] & 2, t.value];
             switch (op[0]) {
                 case 0: case 1: t = op; break;
                 case 4: _.label++; return { value: op[1], done: false };
@@ -71,7 +77,7 @@ var WebDNN;
     /**
      * PlaceholderContext manages the placeholders
      */
-    var PlaceholderContext = (function () {
+    var PlaceholderContext = /** @class */ (function () {
         function PlaceholderContext(values) {
             this.values = {};
             if (values) {
@@ -82,7 +88,7 @@ var WebDNN;
             get: function () {
                 return Object.values(this.values).every(function (value) { return typeof value == 'number'; });
             },
-            enumerable: true,
+            enumerable: false,
             configurable: true
         });
         PlaceholderContext.prototype.update = function (values) {
@@ -96,7 +102,7 @@ var WebDNN;
             // Placeholder object ( { eval: string } ) => resolve
             if (Object.keys(placeholder).length == 1 && 'eval' in placeholder) {
                 if (!this.isResolved)
-                    throw Error("Not all placeholders are resolved: " + this);
+                    throw Error("Not all placeholders are resolved: ".concat(this));
                 return (function (placeholders) { return eval(placeholder.eval); })(this.values);
             }
             // Array => deep copy
@@ -123,7 +129,7 @@ var WebDNN;
 ///<reference path="./placeholder.ts" />
 var WebDNN;
 (function (WebDNN) {
-    var SymbolicArrayBufferView = (function () {
+    var SymbolicArrayBufferView = /** @class */ (function () {
         function SymbolicArrayBufferView(allocation, placeholderContext, ignoreOffsetOnActual) {
             if (ignoreOffsetOnActual === void 0) { ignoreOffsetOnActual = false; }
             this.ignoreOffsetOnActual = ignoreOffsetOnActual;
@@ -142,7 +148,7 @@ var WebDNN;
             get: function () {
                 return (typeof this.allocation.offset !== 'number' || typeof this.allocation.size !== 'number');
             },
-            enumerable: true,
+            enumerable: false,
             configurable: true
         });
         Object.defineProperty(SymbolicArrayBufferView.prototype, "offset", {
@@ -155,7 +161,7 @@ var WebDNN;
                     return this.allocation.offset;
                 }
             },
-            enumerable: true,
+            enumerable: false,
             configurable: true
         });
         Object.defineProperty(SymbolicArrayBufferView.prototype, "length", {
@@ -167,7 +173,7 @@ var WebDNN;
                     return this.allocation.size;
                 }
             },
-            enumerable: true,
+            enumerable: false,
             configurable: true
         });
         /**
@@ -181,7 +187,7 @@ var WebDNN;
         return SymbolicArrayBufferView;
     }());
     WebDNN.SymbolicArrayBufferView = SymbolicArrayBufferView;
-    var SymbolicFloat32Array = (function (_super) {
+    var SymbolicFloat32Array = /** @class */ (function (_super) {
         __extends(SymbolicFloat32Array, _super);
         function SymbolicFloat32Array() {
             return _super !== null && _super.apply(this, arguments) || this;
@@ -195,7 +201,7 @@ var WebDNN;
         return SymbolicFloat32Array;
     }(SymbolicArrayBufferView));
     WebDNN.SymbolicFloat32Array = SymbolicFloat32Array;
-    var SymbolicInt32Array = (function (_super) {
+    var SymbolicInt32Array = /** @class */ (function (_super) {
         __extends(SymbolicInt32Array, _super);
         function SymbolicInt32Array() {
             return _super !== null && _super.apply(this, arguments) || this;
@@ -242,7 +248,7 @@ var WebDNN;
      * You need to do step 1 and 2 only once. We recommend to call `WebDNN.prepareAll()` instead
      * to call `GraphDescriptor#load()` directly. In that method, all procedures in step 1 and 2 are performed.
      */
-    var DescriptorRunner = (function () {
+    var DescriptorRunner = /** @class */ (function () {
         function DescriptorRunner() {
             this._running = false;
             this.descriptor = null;
@@ -256,7 +262,7 @@ var WebDNN;
             get: function () {
                 return this._running;
             },
-            enumerable: true,
+            enumerable: false,
             configurable: true
         });
         return DescriptorRunner;
@@ -268,7 +274,7 @@ var WebDNN;
     /**
      * Abstract buffer interface. Read/write transactions are regarded as asynchronous operation.
      */
-    var Buffer = (function () {
+    var Buffer = /** @class */ (function () {
         function Buffer(byteLength, backed) {
             this.byteLength = byteLength;
             this.backed = backed;
@@ -280,7 +286,7 @@ var WebDNN;
 /// <reference path="./buffer.ts" />
 var WebDNN;
 (function (WebDNN) {
-    var BufferWebGPU = (function (_super) {
+    var BufferWebGPU = /** @class */ (function (_super) {
         __extends(BufferWebGPU, _super);
         function BufferWebGPU(byteLength) {
             var _this = _super.call(this, byteLength, 'webgpu') || this;
@@ -375,7 +381,7 @@ var WebDNN;
 /// <reference path="./buffer/buffer_webgpu.ts" />
 var WebDNN;
 (function (WebDNN) {
-    var WebGPUHandler = (function () {
+    var WebGPUHandler = /** @class */ (function () {
         function WebGPUHandler() {
         }
         WebGPUHandler.prototype.init = function () {
@@ -413,7 +419,7 @@ var WebDNN;
         WebGPUHandler.prototype.getPipelineStateByName = function (name) {
             var state = this.pipelineStates.get(name);
             if (!state) {
-                throw TypeError("Kernel function \"" + name + "\" is not loaded.");
+                throw TypeError("Kernel function \"".concat(name, "\" is not loaded."));
             }
             return state;
         };
@@ -474,7 +480,7 @@ var WebDNN;
 ///<reference path="./weight_decoder.ts" />
 var WebDNN;
 (function (WebDNN) {
-    var WeightDecoderRaw = (function () {
+    var WeightDecoderRaw = /** @class */ (function () {
         function WeightDecoderRaw() {
         }
         WeightDecoderRaw.prototype.decode = function (data, memory_layout) {
@@ -491,7 +497,7 @@ var WebDNN;
 ///<reference path="./weight_decoder.ts" />
 var WebDNN;
 (function (WebDNN) {
-    var WeightDecoderEightbit = (function () {
+    var WeightDecoderEightbit = /** @class */ (function () {
         function WeightDecoderEightbit() {
         }
         WeightDecoderEightbit.prototype.decode = function (data, memory_layout) {
@@ -525,30 +531,30 @@ var WebDNN;
                 });
             });
         };
+        WeightDecoderEightbit.decode_table = [0.0, 2.750000021e-06, 7.249999726e-06, 1.875000089e-05, 3.624999954e-05, 5.874999624e-05, 8.624999464e-05,
+            1.437500032e-04, 2.312500001e-04, 3.187500115e-04, 4.062500084e-04, 5.187499919e-04, 6.562499912e-04,
+            7.937499322e-04, 9.312499315e-04, 1.218750025e-03, 1.656249980e-03, 2.093750052e-03, 2.531250007e-03,
+            2.968749963e-03, 3.406249918e-03, 3.843750106e-03, 4.281249829e-03, 4.843750037e-03, 5.531250034e-03,
+            6.218749564e-03, 6.906249560e-03, 7.593749557e-03, 8.281249553e-03, 8.968749084e-03, 9.656248614e-03,
+            1.109374966e-02, 1.328125037e-02, 1.546875015e-02, 1.765624993e-02, 1.984374970e-02, 2.203124948e-02,
+            2.421874925e-02, 2.640625089e-02, 2.859375067e-02, 3.078125045e-02, 3.296874836e-02, 3.515625000e-02,
+            3.734375164e-02, 3.953124955e-02, 4.171875119e-02, 4.390624911e-02, 4.671875015e-02, 5.015625060e-02,
+            5.359374732e-02, 5.703124776e-02, 6.046874821e-02, 6.390624493e-02, 6.734374911e-02, 7.078124583e-02,
+            7.421874255e-02, 7.765624672e-02, 8.109374344e-02, 8.453124017e-02, 8.796874434e-02, 9.140624106e-02,
+            9.484373778e-02, 9.828124195e-02, 1.054687500e-01, 1.164062470e-01, 1.273437440e-01, 1.382812560e-01,
+            1.492187530e-01, 1.601562500e-01, 1.710937470e-01, 1.820312440e-01, 1.929687560e-01, 2.039062530e-01,
+            2.148437500e-01, 2.257812470e-01, 2.367187440e-01, 2.476562560e-01, 2.585937381e-01, 2.695312500e-01,
+            2.804687619e-01, 2.914062440e-01, 3.023437560e-01, 3.132812381e-01, 3.242187500e-01, 3.351562619e-01,
+            3.460937440e-01, 3.570312560e-01, 3.679687381e-01, 3.789062500e-01, 3.898437619e-01, 4.007812440e-01,
+            4.117187560e-01, 4.226562381e-01, 4.335937500e-01, 4.445312619e-01, 4.585937560e-01, 4.757812321e-01,
+            4.929687381e-01, 5.101562142e-01, 5.273437500e-01, 5.445312262e-01, 5.617187023e-01, 5.789062381e-01,
+            5.960937142e-01, 6.132812500e-01, 6.304687262e-01, 6.476562023e-01, 6.648437381e-01, 6.820312142e-01,
+            6.992186904e-01, 7.164062262e-01, 7.335937023e-01, 7.507811785e-01, 7.679687142e-01, 7.851561904e-01,
+            8.023436666e-01, 8.195312023e-01, 8.367186785e-01, 8.539061546e-01, 8.710936904e-01, 8.882811666e-01,
+            9.054686427e-01, 9.226561785e-01, 9.398436546e-01, 9.570311308e-01, 9.742186666e-01, 9.914061427e-01, 1.0,
+        ];
         return WeightDecoderEightbit;
     }());
-    WeightDecoderEightbit.decode_table = [0.0, 2.750000021e-06, 7.249999726e-06, 1.875000089e-05, 3.624999954e-05, 5.874999624e-05, 8.624999464e-05,
-        1.437500032e-04, 2.312500001e-04, 3.187500115e-04, 4.062500084e-04, 5.187499919e-04, 6.562499912e-04,
-        7.937499322e-04, 9.312499315e-04, 1.218750025e-03, 1.656249980e-03, 2.093750052e-03, 2.531250007e-03,
-        2.968749963e-03, 3.406249918e-03, 3.843750106e-03, 4.281249829e-03, 4.843750037e-03, 5.531250034e-03,
-        6.218749564e-03, 6.906249560e-03, 7.593749557e-03, 8.281249553e-03, 8.968749084e-03, 9.656248614e-03,
-        1.109374966e-02, 1.328125037e-02, 1.546875015e-02, 1.765624993e-02, 1.984374970e-02, 2.203124948e-02,
-        2.421874925e-02, 2.640625089e-02, 2.859375067e-02, 3.078125045e-02, 3.296874836e-02, 3.515625000e-02,
-        3.734375164e-02, 3.953124955e-02, 4.171875119e-02, 4.390624911e-02, 4.671875015e-02, 5.015625060e-02,
-        5.359374732e-02, 5.703124776e-02, 6.046874821e-02, 6.390624493e-02, 6.734374911e-02, 7.078124583e-02,
-        7.421874255e-02, 7.765624672e-02, 8.109374344e-02, 8.453124017e-02, 8.796874434e-02, 9.140624106e-02,
-        9.484373778e-02, 9.828124195e-02, 1.054687500e-01, 1.164062470e-01, 1.273437440e-01, 1.382812560e-01,
-        1.492187530e-01, 1.601562500e-01, 1.710937470e-01, 1.820312440e-01, 1.929687560e-01, 2.039062530e-01,
-        2.148437500e-01, 2.257812470e-01, 2.367187440e-01, 2.476562560e-01, 2.585937381e-01, 2.695312500e-01,
-        2.804687619e-01, 2.914062440e-01, 3.023437560e-01, 3.132812381e-01, 3.242187500e-01, 3.351562619e-01,
-        3.460937440e-01, 3.570312560e-01, 3.679687381e-01, 3.789062500e-01, 3.898437619e-01, 4.007812440e-01,
-        4.117187560e-01, 4.226562381e-01, 4.335937500e-01, 4.445312619e-01, 4.585937560e-01, 4.757812321e-01,
-        4.929687381e-01, 5.101562142e-01, 5.273437500e-01, 5.445312262e-01, 5.617187023e-01, 5.789062381e-01,
-        5.960937142e-01, 6.132812500e-01, 6.304687262e-01, 6.476562023e-01, 6.648437381e-01, 6.820312142e-01,
-        6.992186904e-01, 7.164062262e-01, 7.335937023e-01, 7.507811785e-01, 7.679687142e-01, 7.851561904e-01,
-        8.023436666e-01, 8.195312023e-01, 8.367186785e-01, 8.539061546e-01, 8.710936904e-01, 8.882811666e-01,
-        9.054686427e-01, 9.226561785e-01, 9.398436546e-01, 9.570311308e-01, 9.742186666e-01, 9.914061427e-01, 1.0,
-    ];
     WebDNN.WeightDecoderEightbit = WeightDecoderEightbit;
 })(WebDNN || (WebDNN = {}));
 ///<reference path="./weight_decoder.ts" />
@@ -576,7 +582,7 @@ var WebDNN;
         /**
          *  Schedule function which is called too much frequently.
          */
-        var DispatchScheduler = (function () {
+        var DispatchScheduler = /** @class */ (function () {
             function DispatchScheduler() {
                 this.scheduledCallbackId = NOT_SCHEDULED;
             }
@@ -675,7 +681,7 @@ var WebDNN;
                     case 1:
                         res = _a.sent();
                         if (!res.ok)
-                            throw new Error("Fetch returns status code " + res.status + ": " + res.statusText);
+                            throw new Error("Fetch returns status code ".concat(res.status, ": ").concat(res.statusText));
                         return [2 /*return*/, res];
                 }
             });
@@ -729,7 +735,7 @@ var WebDNN;
 var IS_IOS = navigator.userAgent.includes('iPhone');
 var WebDNN;
 (function (WebDNN) {
-    var DescriptorRunnerWebGPU = (function (_super) {
+    var DescriptorRunnerWebGPU = /** @class */ (function (_super) {
         __extends(DescriptorRunnerWebGPU, _super);
         //noinspection JSUnusedLocalSymbols
         function DescriptorRunnerWebGPU(option) {
@@ -767,9 +773,9 @@ var WebDNN;
                 return __generator(this, function (_b) {
                     switch (_b.label) {
                         case 0: return [4 /*yield*/, Promise.all([
-                                WebDNN.fetch(directory + "/graph_" + this.backendName + ".json", { ignoreCache: this.ignoreCache })
+                                WebDNN.fetch("".concat(directory, "/graph_").concat(this.backendName, ".json"), { ignoreCache: this.ignoreCache })
                                     .then(function (res) { return res.json(); }),
-                                WebDNN.fetch(directory + "/weight_" + this.backendName + ".bin", { ignoreCache: this.ignoreCache })
+                                WebDNN.fetch("".concat(directory, "/weight_").concat(this.backendName, ".bin"), { ignoreCache: this.ignoreCache })
                                     .then(function (res) { return WebDNN.readArrayBufferProgressively(res, progressCallback); })
                             ])];
                         case 1:
@@ -835,8 +841,8 @@ var WebDNN;
         };
         DescriptorRunnerWebGPU.prototype.initializeMetaBuffers = function () {
             return __awaiter(this, void 0, void 0, function () {
-                var _this = this;
                 var _a;
+                var _this = this;
                 return __generator(this, function (_b) {
                     switch (_b.label) {
                         case 0:
@@ -919,8 +925,8 @@ var WebDNN;
         };
         DescriptorRunnerWebGPU.prototype.setPlaceholderValue = function (values) {
             return __awaiter(this, void 0, void 0, function () {
-                var _this = this;
                 var placeholderContext, descriptor, metaBuffers, _a;
+                var _this = this;
                 return __generator(this, function (_b) {
                     switch (_b.label) {
                         case 0:
@@ -1013,7 +1019,7 @@ var WebDNN;
                             if (!this.placeholderContext)
                                 throw new Error('PlaceholderContext is not initialized');
                             if (!this.placeholderContext.isResolved)
-                                throw new Error("Not all placeholders are resolved: " + this.placeholderContext);
+                                throw new Error("Not all placeholders are resolved: ".concat(this.placeholderContext));
                             staticBuffer = this.staticBuffer;
                             dynamicBuffer = this.dynamicBuffer;
                             metaBuffers = this.metaBuffers;
@@ -1087,7 +1093,7 @@ var WebDNN;
 /// <reference path="../graph_descriptor/graph_descriptor_webassembly.ts" />
 var WebDNN;
 (function (WebDNN) {
-    var DescriptorRunnerWebassembly = (function (_super) {
+    var DescriptorRunnerWebassembly = /** @class */ (function (_super) {
         __extends(DescriptorRunnerWebassembly, _super);
         function DescriptorRunnerWebassembly(option) {
             var _this = _super.call(this) || this;
@@ -1112,7 +1118,7 @@ var WebDNN;
                 return __generator(this, function (_b) {
                     switch (_b.label) {
                         case 0:
-                            graph_url = directory + "/graph_" + this.backendName + ".json";
+                            graph_url = "".concat(directory, "/graph_").concat(this.backendName, ".json");
                             return [4 /*yield*/, WebDNN.fetch(graph_url, { ignoreCache: this.ignoreCache })];
                         case 1:
                             graph_fetch = _b.sent();
@@ -1122,7 +1128,7 @@ var WebDNN;
                             _a.descriptor = _b.sent();
                             this.placeholderContext = new WebDNN.PlaceholderContext(this.descriptor.placeholders);
                             kernel_backend = typeof WebAssembly === 'object' ? 'webassembly' : 'asmjs';
-                            worker_entry_js_path = directory + "/kernels_" + kernel_backend + ".js";
+                            worker_entry_js_path = "".concat(directory, "/kernels_").concat(kernel_backend, ".js");
                             if (this.ignoreCache) {
                                 worker_entry_js_path += '?t=' + Date.now();
                             }
@@ -1131,7 +1137,7 @@ var WebDNN;
                             return [4 /*yield*/, this.compile()];
                         case 3:
                             _b.sent();
-                            weight_url = directory + "/weight_" + this.backendName + ".bin";
+                            weight_url = "".concat(directory, "/weight_").concat(this.backendName, ".bin");
                             return [4 /*yield*/, WebDNN.fetch(weight_url, { ignoreCache: this.ignoreCache })];
                         case 4:
                             weight_fetch = _b.sent();
@@ -1256,8 +1262,8 @@ var WebDNN;
         };
         DescriptorRunnerWebassembly.prototype.loadWeights = function (weightsData) {
             return __awaiter(this, void 0, void 0, function () {
-                var _this = this;
                 var decoder, weight_data, worker, promise;
+                var _this = this;
                 return __generator(this, function (_a) {
                     switch (_a.label) {
                         case 0:
@@ -1324,8 +1330,8 @@ var WebDNN;
         };
         DescriptorRunnerWebassembly.prototype.run = function () {
             return __awaiter(this, void 0, void 0, function () {
-                var _this = this;
                 var descriptor, worker, inputViews, outputViews, promise;
+                var _this = this;
                 return __generator(this, function (_a) {
                     if (this._running)
                         throw new Error('Calling another run() while running.');
@@ -1406,7 +1412,7 @@ function wait(duration) {
 }
 var WebDNN;
 (function (WebDNN) {
-    var DescriptorRunnerFallback = (function (_super) {
+    var DescriptorRunnerFallback = /** @class */ (function (_super) {
         __extends(DescriptorRunnerFallback, _super);
         function DescriptorRunnerFallback(option) {
             var _this = _super.call(this) || this;
@@ -1426,9 +1432,9 @@ var WebDNN;
                 return __generator(this, function (_b) {
                     switch (_b.label) {
                         case 0: return [4 /*yield*/, Promise.all([
-                                WebDNN.fetch(directory + "/graph_" + this.backendName + ".json", { ignoreCache: this.ignoreCache })
+                                WebDNN.fetch("".concat(directory, "/graph_").concat(this.backendName, ".json"), { ignoreCache: this.ignoreCache })
                                     .then(function (res) { return res.json(); }),
-                                WebDNN.fetch(directory + "/weight_" + this.backendName + ".bin", { ignoreCache: this.ignoreCache })
+                                WebDNN.fetch("".concat(directory, "/weight_").concat(this.backendName, ".bin"), { ignoreCache: this.ignoreCache })
                                     .then(function (res) { return WebDNN.readArrayBufferProgressively(res, progressCallback); })
                             ])];
                         case 1:
@@ -1602,7 +1608,7 @@ var WebDNN;
                             if (!(i < executionInfos.length)) return [3 /*break*/, 5];
                             currentDate = Date.now();
                             if (!(currentDate - lastDate >= 1000)) return [3 /*break*/, 3];
-                            console.log("Processed " + i + "/" + executionInfos.length + " kernels in " + (currentDate - startDate) + " ms");
+                            console.log("Processed ".concat(i, "/").concat(executionInfos.length, " kernels in ").concat(currentDate - startDate, " ms"));
                             lastDate = currentDate;
                             return [4 /*yield*/, wait()];
                         case 2:
@@ -1618,7 +1624,7 @@ var WebDNN;
                             i++;
                             return [3 /*break*/, 1];
                         case 5:
-                            console.log("Processed " + executionInfos.length + "/" + executionInfos.length + " kernels in " + (Date.now() - startDate) + " ms");
+                            console.log("Processed ".concat(executionInfos.length, "/").concat(executionInfos.length, " kernels in ").concat(Date.now() - startDate, " ms"));
                             this._running = false;
                             return [2 /*return*/];
                     }
@@ -1680,7 +1686,7 @@ var WebDNN;
                 switch (_a.label) {
                     case 0:
                         if (!(backendName in WebDNN.backends))
-                            throw new Error("Unknown backend: \"" + backendName + "\"");
+                            throw new Error("Unknown backend: \"".concat(backendName, "\""));
                         _a.label = 1;
                     case 1:
                         _a.trys.push([1, 3, , 4]);
@@ -1691,7 +1697,7 @@ var WebDNN;
                         return [3 /*break*/, 4];
                     case 3:
                         ex_1 = _a.sent();
-                        console.warn("Failed to initialize " + backendName + " backend: " + ex_1);
+                        console.warn("Failed to initialize ".concat(backendName, " backend: ").concat(ex_1));
                         return [2 /*return*/, null];
                     case 4: return [2 /*return*/, runner];
                 }
@@ -1741,7 +1747,7 @@ var WebDNN;
                         return [3 /*break*/, 6];
                     case 5:
                         ex_2 = _a.sent();
-                        console.warn("Model loading failed for " + backendName + " backend. Trying next backend: " + ex_2.message);
+                        console.warn("Model loading failed for ".concat(backendName, " backend. Trying next backend: ").concat(ex_2.message));
                         return [3 /*break*/, 6];
                     case 6: return [2 /*return*/, runner];
                     case 7: throw new Error('No backend is available');
