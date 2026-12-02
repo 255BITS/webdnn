@@ -12,7 +12,7 @@ See jupyter notebook ([caffenet_conversion.ipynb](https://github.com/mil-tokyo/m
 In this section, I'll describe how to run generated descriptor on web browser. 
 you can view complete codes (HTML and JS file) in `/example/convert_caffe`.
 
-First, You have to initialize [`DescriptorRunner`](../api_reference/descriptor_runner/interfaces/webdnn.dnndescriptorrunner.html) 
+First, You have to initialize [`DescriptorRunner`](../api_reference/descriptor_runner/classes/WebDNN.DescriptorRunner.html)
 and load model data.
 
 ```js

@@ -419,7 +419,7 @@ var WebDNN;
 })(WebDNN || (WebDNN = {}));
 var WebDNN;
 (function (WebDNN) {
-    var util;
+    let util;
     (function (util) {
         const NOT_SCHEDULED = -1;
         /**
@@ -1269,7 +1269,7 @@ var WebDNN;
 })(WebDNN || (WebDNN = {}));
 var WebDNN;
 (function (WebDNN) {
-    var Math;
+    let Math;
     (function (Math) {
         /**
          * Return indices of the top-K largest samples.

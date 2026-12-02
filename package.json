@@ -12,7 +12,7 @@
         "test": "nosetests",
         "test-kernel": "echo '\"npm run test-kernel\" is removed. please use \"npm run test-runtime\"'",
         "test-runtime": "OPTIMIZE=0 nosetests -w ./test/runtime",
-        "build": "tsc -p ./src/descriptor_runner/tsconfig.json; tsc -p ./src/descriptor_runner/tsconfig.es5.json;",
+        "build": "tsc -p ./src/descriptor_runner/tsconfig.json && tsc -p ./src/descriptor_runner/tsconfig.es5.json",
         "build-doc": "cd docs; make html"
     },
     "repository": {
@@ -37,6 +37,7 @@
     },
     "homepage": "https://mil-tokyo.github.io/webdnn/",
     "devDependencies": {
-        "typedoc": "^0.6.0"
+        "typedoc": "0.22.18",
+        "typescript": "4.7.4"
     }
 }

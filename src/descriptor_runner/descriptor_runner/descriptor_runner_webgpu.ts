@@ -219,7 +219,9 @@ namespace WebDNN {
 
             this._running = true;
             if (WebDNN.DEBUG) {
-                let records: any = [];
+                type ProfileEntry = { Kernel: string, 'Elapsed time [ms]': number };
+                type KernelSummary = ProfileEntry & { Count: number, 'Ratio [%]'?: string };
+                let records: ProfileEntry[] = [];
                 let totalElapsedTime = 0;
 
                 for (let i = 0; i < this.executionInfos.length; i++) {
@@ -241,7 +243,7 @@ namespace WebDNN {
                     totalElapsedTime += elapsedTime;
                 }
 
-                let summary = Array.from(Object.values(records.reduce((summary, record) => {
+                let summary = Array.from(Object.values(records.reduce<{ [kernel: string]: KernelSummary }>((summary, record) => {
                     if (!(record['Kernel'] in summary)) {
                         summary[record['Kernel']] = {
                             'Kernel': record['Kernel'],

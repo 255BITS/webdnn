@@ -28,7 +28,7 @@ pretrained in Keras [#f2]_ into WebDNN execution format.
     This document illustrates the essence of running the "graph descriptor" to execute on the web browsers.
     In `convert_keras` example directory, the complete codes for training and converting a Keras model and running it on the web browsers can be found.
 
-    First, You have to initialize [`DescriptorRunner`](../api_reference/descriptor_runner/interfaces/webdnn.dnndescriptorrunner.html) 
+    First, You have to initialize [`DescriptorRunner`](../api_reference/descriptor_runner/classes/WebDNN.DescriptorRunner.html)
     and load model data.
 
     ```js
