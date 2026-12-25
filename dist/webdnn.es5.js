@@ -23,12 +23,12 @@ var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, ge
     });
 };
 var __generator = (this && this.__generator) || function (thisArg, body) {
-    var _ = { label: 0, sent: function() { if (t[0] & 1) throw t[1]; return t[1]; }, trys: [], ops: [] }, f, y, t, g;
-    return g = { next: verb(0), "throw": verb(1), "return": verb(2) }, typeof Symbol === "function" && (g[Symbol.iterator] = function() { return this; }), g;
+    var _ = { label: 0, sent: function() { if (t[0] & 1) throw t[1]; return t[1]; }, trys: [], ops: [] }, f, y, t, g = Object.create((typeof Iterator === "function" ? Iterator : Object).prototype);
+    return g.next = verb(0), g["throw"] = verb(1), g["return"] = verb(2), typeof Symbol === "function" && (g[Symbol.iterator] = function() { return this; }), g;
     function verb(n) { return function (v) { return step([n, v]); }; }
     function step(op) {
         if (f) throw new TypeError("Generator is already executing.");
-        while (_) try {
+        while (g && (g = 0, op[0] && (_ = 0)), _) try {
             if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
             if (y = 0, t) op = [op[0] & 2, t.value];
             switch (op[0]) {
@@ -313,10 +313,10 @@ var WebDNN;
                 });
             });
         };
-        BufferWebGPU.prototype.read = function (dst, src_offset, length) {
-            if (src_offset === void 0) { src_offset = 0; }
-            return __awaiter(this, void 0, void 0, function () {
+        BufferWebGPU.prototype.read = function (dst_1) {
+            return __awaiter(this, arguments, void 0, function (dst, src_offset, length) {
                 var dst_constructor, viewSameType;
+                if (src_offset === void 0) { src_offset = 0; }
                 return __generator(this, function (_a) {
                     switch (_a.label) {
                         case 0:
@@ -1710,10 +1710,10 @@ var WebDNN;
      * @param initOption Initialize option
      * @return Interface to input/output data and run the model.
      */
-    function load(directory, initOption) {
-        if (initOption === void 0) { initOption = {}; }
-        return __awaiter(this, void 0, void 0, function () {
+    function load(directory_1) {
+        return __awaiter(this, arguments, void 0, function (directory, initOption) {
             var backendOrder, backendOptions, backendName, runner, ex_2;
+            if (initOption === void 0) { initOption = {}; }
             return __generator(this, function (_a) {
                 switch (_a.label) {
                     case 0:
