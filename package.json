@@ -37,7 +37,13 @@
     },
     "homepage": "https://mil-tokyo.github.io/webdnn/",
     "devDependencies": {
-        "typedoc": "0.23.24",
-        "typescript": "4.7.4"
+        "typedoc": "0.28.20",
+        "typescript": "6.0.3"
+    },
+    "overrides": {
+        "minimatch": "6.2.3"
+    },
+    "resolutions": {
+        "minimatch": "6.2.3"
     }
 }

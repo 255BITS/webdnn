@@ -64,7 +64,7 @@ namespace WebDNN {
     }
 
     export class SymbolicFloat32Array extends SymbolicArrayBufferView<Float32Array> {
-        toActual() {
+        toActual(): Float32Array {
             if (!this.arrayBuffer) {
                 throw new Error('Internal buffer for this variable is not set. DescriptorRunner.setPlaceholderValue() have to be called before calling this function.');
             }
@@ -77,7 +77,7 @@ namespace WebDNN {
     }
 
     export class SymbolicInt32Array extends SymbolicArrayBufferView<Int32Array> {
-        toActual() {
+        toActual(): Int32Array {
             if (!this.arrayBuffer) {
                 throw new Error('Internal buffer for this variable is not set. DescriptorRunner.setPlaceholderValue() have to be called before calling this function.');
             }
