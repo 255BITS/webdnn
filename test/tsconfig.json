@@ -2,6 +2,9 @@
     "compilerOptions": {
         "target": "es2017",
         "strictNullChecks": false,
+        "strict": false,
+        "alwaysStrict": false,
+        "ignoreDeprecations": "6.0",
         "outFile": "test_kernel.js",
         "lib": [
             "es2017",

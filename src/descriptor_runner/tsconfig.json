@@ -2,6 +2,9 @@
     "compilerOptions": {
         "target": "es2017",
         "strictNullChecks": true,
+        "strict": false,
+        "alwaysStrict": false,
+        "ignoreDeprecations": "6.0",
         "outFile": "../../dist/webdnn.js",
         "lib": [
             "es2017",
